@@ -1,6 +1,9 @@
 'use client'
 
+'use client'
+
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { 
   RefreshCw, 
   Filter, 
@@ -16,19 +19,26 @@ import {
   CheckCircle,
   XCircle,
   Star,
-  BarChart3
+  BarChart3,
+  AlertCircle,
+  Key,
+  Database,
+  Wifi,
+  WifiOff
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { 
-  mockRedditPosts, 
   defaultPreferences, 
-  generateDailyDigest, 
-  filterPostsByPreference,
   convertRedditPostToMemory,
   type RedditPost,
   type DailyDigest
 } from '@/data/reddit-monitor'
+import { 
+  getRedditService,
+  generateStats,
+  formatLocalTime 
+} from '@/services/reddit-service'
 import { formatRelativeTime } from '@/lib/utils'
 
 export default function RedditPage() {
